@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vyl Art | Graphic Design Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #111827;
+      --text: #e2e8f0;
+      --accent: #f59e0b;
+      --muted: #94a3b8;
+      --card: rgba(255, 255, 255, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: radial-gradient(circle at top, rgba(245, 158, 11, 0.12), transparent 35%),
+        linear-gradient(180deg, #020617 0%, #0f172a 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      border-radius: 0.75rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      padding: 1.5rem 1.25rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    nav a {
+      margin-left: 1.25rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 3.5rem 1.25rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .hero-content {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.75rem, 5vw, 4.5rem);
+      max-width: 10ch;
+      margin: 0;
+      line-height: 0.95;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 1rem 0 1.5rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .button {
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #111827;
+    }
+
+    .button.secondary {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-top: 1.5rem;
+    }
+
+    .dashboard-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 1rem;
+      padding: 1.5rem;
+    }
+
+    .dashboard-panel h3 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .dashboard-panel label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .dashboard-panel input,
+    .dashboard-panel textarea {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #0f172a;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .dashboard-panel textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .dashboard-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .dashboard-switch input[type="checkbox"] {
+      width: 2rem;
+      height: 1.1rem;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      position: relative;
+      outline: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .dashboard-switch input[type="checkbox"]::after {
+      content: "";
+      position: absolute;
+      top: 0.15rem;
+      left: 0.15rem;
+      width: 1.2rem;
+      height: 1.2rem;
+      background: #f59e0b;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+
+    .dashboard-switch input[type="checkbox"]:checked {
+      background: #2563eb;
+    }
+
+    .dashboard-switch input[type="checkbox"]:checked::after {
+      transform: translateX(0.9rem);
+    }
+
+    .quote-box {
+      line-height: 1.8;
+      min-height: 90px;
+      color: var(--text);
+      border-radius: 0.75rem;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .dark-mode {
+      background: #0a0f1b;
+      color: #e2e8f0;
+    }
+
+    .dark-mode .card,
+    .dark-mode .dashboard-panel,
+    .dark-mode .gallery-item,
+    .dark-mode footer {
+      background: #111827;
+      border-color: rgba(148, 163, 184, 0.18);
+    }
+
+    .dark-mode input,
+    .dark-mode textarea {
+      background: #111827;
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    .dark-mode .button.primary {
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+    }
+
+    .dark-mode .button.secondary {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.4rem;
+      border-radius: 999px;
+      background: #25d366;
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      background: #1ba858;
+    }
+
+    .section {
+      padding: 2rem 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section h2 {
+      margin-top: 0;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .section p {
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .cards {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 1.5rem;
+      border-radius: 1rem;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.15rem;
+    }
+
+    .gallery {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 1.5rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 1rem;
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .gallery-item figcaption {
+      padding: 0.95rem 1rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">Vyl Art</a>
+    <nav>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <p style="text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 1rem;">Graphic Design Studio</p>
+        <h1>Creative visuals for brands, business flyers and prints.</h1>
+        <p>Showcase your business with bold branding, polished layouts, and high-quality design samples that turn visitors into clients.</p>
+        <div class="buttons">
+          <a class="button primary" href="#portfolio">View Portfolio</a>
+          <a class="button secondary" href="#contact">Book a Consultation</a>
+        </div>
+      </div>
+      <div>
+        <img src="WhatsApp%20Image%202026-04-14%20at%205.59.08%20AM.jpeg" alt="Featured Vyl Art design sample">
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <h2>Design Services for Your Business</h2>
+    <p>From brand identity to digital and print marketing, Vyl Art delivers elegant design solutions that help your business look professional across every channel.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>Branding & Logo</h3>
+        <p>Create memorable visual identities, brand marks, and business card layouts that stand out in a crowded market.</p>
+      </article>
+      <article class="card">
+        <h3>Flyers & Print</h3>
+        <p>Design eye-catching flyers, posters, and print-ready materials for events, promotions, product launches, and retail.</p>
+      </article>
+      <article class="card">
+        <h3>Social & Web Graphics</h3>
+        <p>Build strong digital campaigns with polished social posts, banner ads, covers, and presentation visuals.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="portfolio" class="section">
+    <h2>Portfolio Gallery</h2>
+    <p>Browse selected graphic design samples from recent business and brand projects.</p>
+    <div class="gallery">
+      <figure class="gallery-item">
+        <img src="Powerclipped%20Design.jpg" alt="Business flyer design sample">
+        <figcaption>Business flyer and promotion design</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="My Logo.jpg" alt="Business flyer design sample">
+        <figcaption>The signature worthy of your Design</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="SMART%20GRANDMA%2022.jpg" alt="Creative poster design sample">
+        <figcaption>Creative poster and campaign art</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="VYL%20ART%20business%20FLIER%20XL.png" alt="Large business flier design sample">
+        <figcaption>Large-scale business flier layout</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="VYL%20ART.jpg" alt="Artwork sample from Vyl Art portfolio">
+        <figcaption>Brand artwork and illustration sample</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="Recovered_RAPH%20FRESHFRUIT%20AND%20LIFESTYLE%20NEW.jpg" alt="Fresh fruit lifestyle design sample">
+        <figcaption>Fresh lifestyle branding design</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="Recovered_VYL%20ART%206.jpg" alt="Graphic design artwork sample">
+        <figcaption>Stylish creative art piece</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact Vyl Art</h2>
+    <p>Ready to elevate your business visuals? Send a message to request a quote, discuss your project, or schedule a design consultation.</p>
+    <div class="cards">
+        <article class="card">
+        <h3>Get in Touch</h3>
+        <p>Email: <a href="mailto:artvyl@gmail.com">artvyl@gmail.com</a></p>
+        <p>WhatsApp: <a class="whatsapp-btn" href="https://wa.me/2349152300185">CONTACT ME</a></p>
+        <p>Phone: +234 9010162680</p>
+      </article>
+      <article class="card">
+        <h3>Next Step</h3>
+        <p>Share your project details, timeline, and business goals to receive a custom design proposal.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Interactive Demo</h2>
+    <div class="cards">
+      <article class="card">
+        <p><button class="button secondary" onclick="sayHello()">Click me</button></p>
+        <p><input type="text" id="name-input" placeholder="Enter your name" style="width:100%;max-width:320px;padding:0.95rem 1rem;border-radius:0.75rem;border:1px solid rgba(148,163,184,0.25);background:#0f172a;color:#e2e8f0;"></p>
+        <p><button class="button primary" onclick="greetUser()">Greet Me</button></p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Vyl Art. Business design solutions for brands and entrepreneurs.</p>
+  </footer>
+
+  <script>
+    function sayHello() {
+      alert("Welcome to Vyl Art, our highly esteemed client!");
+    }
+
+    function greetUser() {
+      var name = document.getElementById("name-input").value;
+      alert("Hello, " + name + "! Welcome to Vyl Art!");
+    }
+  </script>
+
+  <button class="button secondary" type="button" onclick="darkMode()">
+    Toggle Dark mode
+  </button>
+
+  <section id="business-profile" class="section">
+    <h2>Vyl Art</h2>
+    <div id="business-note">We take one to two days If our services persist after three days, contact us on WhatsApp above.</div>
+    <div id="business-info" class="cards"></div>
+  </section>
+
+  <section id="dashboard" class="section">
+    <h2>Vyl Art Dashboard</h2>
+    <p>Manage your business profile, send a message, generate creative quotes, and switch theme mode.</p>
+    <div class="dashboard-grid">
+      <article class="dashboard-panel">
+        <h3>Business Profile</h3>
+        <div id="business-info"></div>
+      </article>
+
+      <article class="dashboard-panel">
+        <h3>Contact Form</h3>
+        <form id="contact-form" onsubmit="submitContactForm(event)">
+          <label for="contact-name">Name</label>
+          <input type="text" id="contact-name" placeholder="Your name" required>
+
+          <label for="contact-email">Email</label>
+          <input type="email" id="contact-email" placeholder="you@example.com" required>
+
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" placeholder="Tell us about your project" required></textarea>
+
+          <button class="button primary" type="submit">Send Message</button>
+        </form>
+      </article>
+
+      <article class="dashboard-panel">
+        <h3>Quote Generator</h3>
+        <div class="quote-box" id="quote-text">Click the button to reveal a quote.</div>
+        <button class="button secondary" type="button" onclick="showQuote()">New Quote</button>
+      </article>
+
+      <article class="dashboard-panel">
+        <h3>Theme Switch</h3>
+        <p>Toggle dark mode for the dashboard and whole page.</p>
+        <div class="dashboard-switch">
+          <input id="theme-toggle" type="checkbox" onchange="darkMode()">
+          <label for="theme-toggle" id="dark-mode-label">Dark mode</label>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    function darkMode() {
+      document.body.classList.toggle("dark-mode");
+      var switchLabel = document.getElementById("dark-mode-label");
+      if (switchLabel) {
+        switchLabel.textContent = document.body.classList.contains("dark-mode")
+          ? "Light mode"
+          : "Dark mode";
+      }
+    }
+
+    function submitContactForm(event) {
+      event.preventDefault();
+      var fullName = document.getElementById("contact-name").value.trim();
+      var email = document.getElementById("contact-email").value.trim();
+      var message = document.getElementById("contact-message").value.trim();
+
+      if (!fullName || !email || !message) {
+        alert("Please complete the contact form before sending.");
+        return;
+      }
+
+      alert("Thanks, " + fullName + "! Your message has been received.");
+      document.getElementById("contact-form").reset();
+    }
+
+    function showQuote() {
+      var quotes = [
+        "Design is intelligence made visible.",
+        "Good design is good business.",
+        "Creativity is contagious. Pass it on.",
+        "A brand is no longer what we tell the consumer it is. It is what consumers tell each other it is.",
+        "Simplicity is the ultimate sophistication."
+      ];
+      var randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById("quote-text").textContent = randomQuote;
+    }
+
+    let business = {
+      name: "Vyl Art",
+      owner: "Mr. Precious Baridor",
+      service: "Graphic Designing, Branding, Flyers, Posters, Social Media Graphics",
+      location: "Rivers State, Nigeria"
+    };
+
+    const businessInfo = document.getElementById("business-info");
+    if (businessInfo) {
+      businessInfo.innerHTML = `
+        <p><strong>Owner:</strong> ${business.owner}</p>
+        <p><strong>Service:</strong> ${business.service}</p>
+        <p><strong>Location:</strong> ${business.location}</p>
+      `;
+    }
+    showQuote();
+  </script>
+</body>
+</html>
